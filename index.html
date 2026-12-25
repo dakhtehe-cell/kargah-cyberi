@@ -5,460 +5,474 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>کارآگاه سایبری</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- 
-<style>
-#welcome-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: linear-gradient(135deg, #eee8ff, #d9f4ff);
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Tahoma, sans-serif;
+  background: linear-gradient(135deg,#eee8ff,#dff5ff);
+  color: #333;
+  min-height: 100vh;
+}
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 18px;
-  direction: rtl;
-  font-family: Tahoma, sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: white;
+  padding: 25px 20px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #7773;
   text-align: center;
 }
-.welcome-card {
-  background: white;
-  width: 100%;
-  max-width: 430px;
-  padding: 24px 18px;
-  border-radius: 25px;
-  box-shadow: 0 8px 25px #7774;
-}
-.welcome-card img {
+
+#detective-img {
   width: 190px;
-  max-width: 80%;
-  height: 170px;
+  height: 190px;
   object-fit: contain;
-  border-radius: 15px;
+  max-width: 85%;
+  border-radius: 18px;
 }
-.welcome-card h1 {
+
+h1 {
   color: #6336a5;
   font-size: 27px;
-  margin: 15px 0;
+  line-height: 1.7;
 }
-.welcome-card p {
-  color: #444;
+
+p {
   line-height: 2;
 }
-.welcome-card input {
+
+input {
   width: 90%;
-  box-sizing: border-box;
-  padding: 13px;
+  padding: 14px;
   border: 2px solid #b9a2e8;
   border-radius: 12px;
   font-size: 17px;
   text-align: center;
   margin: 12px 0;
+  font-family: Tahoma;
 }
-.welcome-card button {
-  background: #6b42bd;
-  color: white;
+
+button {
   border: none;
-  border-radius: 14px;
-  padding: 14px 30px;
-  font-size: 19px;
+  border-radius: 13px;
+  padding: 13px 22px;
+  font-size: 16px;
+  font-family: Tahoma;
   font-weight: bold;
   cursor: pointer;
-  margin-top: 10px;
+  margin: 6px;
 }
-</style>
 
-<div id="welcome-screen">
-  <div class="welcome-card">
-    <img src="IMG_20261225_114004_707.jpg" alt="کارآگاه دانش‌آموز">
-    <h1>کارآگاه سایبری</h1>
-    <p>سلام کارآگاه کوچولو! آماده‌ای معماهای دنیای دیجیتال را حل کنی؟</p>
-    <input id="student-name" type="text" placeholder="نام خودت را وارد کن">
-    <br>
-    <button onclick="startMission()">شروع مأموریت 🚀</button>
-  </div>
-</div>
+.start-btn {
+  background: #7045c4;
+  color: white;
+  font-size: 19px;
+  padding: 15px 32px;
+}
 
-<script>
-function startMission() {
-  const name = document.getElementById("student-name").value.trim();
-  if (!name) {
-    alert("لطفاً اول نام خودت را وارد کن.");
-    return;
-  }
-  document.getElementById("welcome-screen").remove();
+.option {
+  display: block;
+  width: 100%;
+  text-align: right;
+  background: #f0ebff;
+  color: #333;
+  border: 2px solid transparent;
+  margin: 10px 0;
+  line-height: 1.8;
 }
-</script>
 
- margin:0;
- font-family:Tahoma,sans-serif;
- background:linear-gradient(135deg,#e9e5ff,#e1f7ff,#fff0f6);
- color:#29324d;
- padding:18px;
+.option.selected {
+  border-color: #7045c4;
+  background: #e2d7ff;
 }
-.container{
- max-width:720px;
- margin:auto;
- background:white;
- border-radius:25px;
- padding:22px;
- box-shadow:0 8px 30px #7773;
- text-align:center;
+
+.option.correct {
+  background: #d8f6df;
+  border-color: #36a45b;
 }
-.hero{
- background:linear-gradient(135deg,#34246f,#6952c9);
- color:white;
- border-radius:20px;
- padding:18px;
+
+.option.wrong {
+  background: #ffe0e0;
+  border-color: #df5555;
 }
-.hero svg{width:150px;height:135px}
-h1{font-size:27px;margin:8px 0}
-.hero p{margin:8px 0}
-.progress{
- background:#e9e6f5;
- height:12px;
- border-radius:20px;
- margin:20px 0 8px;
- overflow:hidden;
+
+#question-text {
+  font-size: 20px;
+  line-height: 2;
+  color: #493078;
+  margin: 20px 0;
 }
-#bar{
- height:100%;
- width:12.5%;
- background:#21b88b;
- transition:.3s;
+
+#feedback {
+  min-height: 35px;
+  font-weight: bold;
+  line-height: 1.8;
 }
-.info{color:#777;font-size:14px}
-.question{
- background:#fff0c9;
- border:2px solid #ffc95e;
- border-radius:18px;
- padding:18px;
- margin:18px 0;
- font-size:19px;
- font-weight:bold;
- line-height:2;
+
+.progress {
+  color: #7653a7;
+  font-weight: bold;
 }
-.option{
- display:block;
- width:100%;
- text-align:right;
- border:2px solid #dcd7f5;
- background:#f7f5ff;
- color:#333;
- border-radius:14px;
- padding:14px;
- margin:10px 0;
- font-family:inherit;
- font-size:16px;
- cursor:pointer;
- transition:.2s;
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 20px;
 }
-.option:hover{background:#eee9ff}
-.option.selected{
- background:#e1f8ed;
- border-color:#27b47e;
+
+.prev-btn {
+  background: #8062b9;
+  color: white;
 }
-.option.correct{
- background:#d9f8e6;
- border-color:#21a66b;
+
+.next-btn {
+  background: #239b67;
+  color: white;
 }
-.option.wrong{
- background:#ffe2e2;
- border-color:#e66a6a;
+
+#result-screen {
+  display: none;
 }
-.buttons{
- display:flex;
- gap:12px;
- margin-top:22px;
+
+#quiz-screen {
+  display: none;
 }
-button.nav{
- flex:1;
- padding:14px 8px;
- border:0;
- border-radius:13px;
- color:white;
- font-size:16px;
- font-family:inherit;
- cursor:pointer;
+
+#final-message {
+  font-size: 20px;
+  line-height: 2;
+  color: #6336a5;
 }
-#prev{background:#7651bd}
-#next{background:#19a875}
-button:disabled{opacity:.4;cursor:not-allowed}
-#feedback{
- min-height:30px;
- font-weight:bold;
- margin-top:12px;
-}
-#result{
- display:none;
- margin-top:20px;
- background:#f1edff;
- border-radius:18px;
- padding:22px;
- line-height:2;
-}
-#restart{
- background:#7051b8;
- color:white;
- border:0;
- padding:13px 25px;
- border-radius:12px;
- font-family:inherit;
- font-size:16px;
- margin-top:15px;
- cursor:pointer;
-}
-.footer{font-size:12px;color:#888;margin-top:22px}
-canvas{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:10;
+
+.small {
+  font-size: 13px;
+  color: #777;
+  margin-top: 22px;
 }
 </style>
 </head>
+
 <body>
-<canvas id="confetti"></canvas>
 
-<div class="container">
- <div class="hero">
-  <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
-   <circle cx="80" cy="65" r="52" fill="#ffffff" opacity=".12"/>
-   <path d="M80 15 L122 31 V67 Q119 103 80 123 Q41 103 38 67 V31Z" fill="#f5c85c" stroke="#fff" stroke-width="4"/>
-   <path d="M80 28 L110 40 V66 Q108 91 80 107 Q52 91 50 66 V40Z" fill="#45358d"/>
-   <circle cx="80" cy="58" r="19" fill="#fff"/>
-   <circle cx="80" cy="58" r="10" fill="#45358d"/>
-   <path d="M94 72 L113 91" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-   <circle cx="31" cy="28" r="6" fill="#ffcf64"/>
-   <circle cx="132" cy="103" r="7" fill="#f58cba"/>
-   <path d="M22 83 L31 74 L40 83 L31 92Z" fill="#65ddbd"/>
-   <path d="M128 25 L136 17 L144 25 L136 33Z" fill="#65ddbd"/>
-  </svg>
-  <h1>🕵️ کارآگاه سایبری</h1>
-  <p>رازهای امنیت در دنیای اینترنت را کشف کن!</p>
-  <p>آماده‌ای یک کارآگاه حرفه‌ای شوی؟</p>
- </div>
+<!-- صفحه خوشامدگویی -->
+<section class="screen" id="welcome-screen">
+  <div class="card">
+    <img id="detective-img"
+      src="IMG_20261225_114004_707.jpg"
+      alt="تصویر کارآگاه دانش‌آموز">
 
- <div id="game">
-  <div class="progress"><div id="bar"></div></div>
-  <div class="info" id="counter"></div>
+    <h1>کارآگاه سایبری 🔎</h1>
 
-  <div class="question" id="question"></div>
-  <div id="options"></div>
-  <div id="feedback"></div>
+    <p>
+      سلام کارآگاه کوچولو!
+      آماده‌ای معماهای دنیای دیجیتال را حل کنی
+      و از رازهای امنیت در اینترنت باخبر شوی؟
+    </p>
 
-  <div class="buttons">
-   <button class="nav" id="prev" onclick="previousQuestion()">سؤال قبلی</button>
-   <button class="nav" id="next" onclick="nextQuestion()">سؤال بعدی</button>
+    <input id="student-name"
+      type="text"
+      placeholder="نام خودت را وارد کن">
+
+    <br>
+
+    <button class="start-btn" onclick="startMission()">
+      شروع مأموریت 🚀
+    </button>
+
+    <div class="small">
+      آموزگار: الهام داخته
+    </div>
   </div>
- </div>
+</section>
 
- <div id="result">
-  <h2>🎉 مأموریت تمام شد!</h2>
-  <h3 id="score"></h3>
-  <p id="message"></p>
-  <button id="restart" onclick="restartGame()">شروع دوباره 🔄</button>
- </div>
+<!-- صفحه سؤال‌ها -->
+<section class="screen" id="quiz-screen">
+  <div class="card">
 
- <div class="footer">طراحی آموزشی | آموزگار: الهام داخته</div>
-</div>
+    <h1>🔎 مأموریت کارآگاه سایبری</h1>
+
+    <p id="hello-name"></p>
+
+    <div class="progress" id="progress"></div>
+
+    <div id="question-text"></div>
+
+    <div id="options"></div>
+
+    <div id="feedback"></div>
+
+    <div class="nav">
+      <button class="prev-btn" onclick="previousQuestion()">
+        سؤال قبلی
+      </button>
+
+      <button class="next-btn" onclick="nextQuestion()">
+        سؤال بعدی
+      </button>
+    </div>
+
+    <div class="small">
+      آموزگار: الهام داخته
+    </div>
+  </div>
+</section>
+
+<!-- صفحه نتیجه -->
+<section class="screen" id="result-screen">
+  <div class="card">
+    <h1>🎉 مأموریت به پایان رسید!</h1>
+    <p id="final-message"></p>
+    <p id="final-score"></p>
+
+    <button class="start-btn" onclick="restartGame()">
+      شروع دوباره 🔄
+    </button>
+
+    <div class="small">
+      آموزگار: الهام داخته
+    </div>
+  </div>
+</section>
 
 <script>
 const questions = [
-{
- q:"۱. کدام گزینه برای ساختن یک رمز عبور قوی مناسب‌تر است؟",
- a:["۱۲۳۴۵۶","نام و نام خانوادگی خودمان","ترکیبی از حروف، عددها و نشانه‌ها","تاریخ تولد"],
- c:2,
- explain:"آفرین! رمز عبور قوی باید ترکیبی و حدس‌زدن آن دشوار باشد."
-},
-{
- q:"۲. اگر دوستمان رمز عبور حساب خود را از ما بخواهد، چه کار کنیم؟",
- a:["رمز را برایش بفرستیم","رمز عبورمان را در اختیار هیچ‌کس نگذاریم","آن را در گروه دوستان منتشر کنیم","رمز را روی کاغذ بنویسیم و عکس بگیریم"],
- c:1,
- explain:"درست است! رمز عبور اطلاعات خصوصی ماست."
-},
-{
- q:"۳. اگر یک پیام حاوی کد تأیید برایمان ارسال شود، چه کاری درست است؟",
- a:["کد را برای همه بفرستیم","آن را در گروه کلاس بنویسیم","کد را برای فرد درخواست‌کننده بفرستیم","کد را در اختیار دیگران قرار ندهیم"],
- c:3,
- explain:"آفرین! کد تأیید محرمانه است و نباید آن را به دیگران بدهیم."
-},
-{
- q:"۴. اگر پیامی با وعده برنده‌شدن جایزه و یک لینک ناشناس دریافت کنیم، چه کنیم؟",
- a:["فوراً روی لینک بزنیم","اطلاعات شخصی خود را وارد کنیم","بدون بررسی به دیگران ارسال کنیم","روی لینک مشکوک نزنیم و از یک بزرگ‌تر کمک بگیریم"],
- c:3,
- explain:"عالی! لینک‌های ناشناس ممکن است برای فریب‌دادن ما باشند."
-},
-{
- q:"۵. اگر دوستی در فضای مجازی از ما درخواست پول کند، چه کاری بهتر است؟",
- a:["بدون بررسی پول بفرستیم","هویت او را از راهی مطمئن بررسی کنیم","اطلاعات بانکی خود را بفرستیم","پیام را برای افراد ناشناس ارسال کنیم"],
- c:1,
- explain:"درست است! ابتدا باید مطمئن شویم واقعاً خود دوستمان پیام داده است."
-},
-{
- q:"۶. کدام کار به امنیت بیشتر حساب کاربری کمک می‌کند؟",
- a:["استفاده از یک رمز ساده","دادن رمز به دوستان","فعال‌کردن تأیید دومرحله‌ای","استفاده از رمز عبور دیگران"],
- c:2,
- explain:"آفرین! تأیید دومرحله‌ای یک لایه امنیتی بیشتر ایجاد می‌کند."
-},
-{
- q:"۷. پس از استفاده از حساب کاربری در یک رایانه عمومی چه کنیم؟",
- a:["حساب خود را باز بگذاریم","رمز را ذخیره کنیم","رایانه را بدون خروج ترک کنیم","از حساب کاربری خارج شویم"],
- c:3,
- explain:"آفرین! همیشه پس از استفاده از رایانه عمومی از حساب خارج شو."
-},
-{
- q:"۸. اگر متوجه شویم حساب کاربری‌مان هک شده است، چه کاری انجام دهیم؟",
- a:["موضوع را پنهان کنیم","از یک بزرگ‌تر کمک بگیریم و برای بازیابی حساب اقدام کنیم","به هکر اطلاعات بیشتری بدهیم","همان رمز قبلی را برای همه بفرستیم"],
- c:1,
- explain:"درست است! باید سریع از یک بزرگ‌تر کمک بگیریم و حساب را ایمن کنیم."
-}
+  {
+    question: "۱. کدام گزینه برای ساختن یک رمز عبور قوی مناسب‌تر است؟",
+    options: [
+      "۱۲۳۴۵۶",
+      "تاریخ تولد خودمان",
+      "ترکیبی از حروف، عدد و نشانه‌ها",
+      "نام کوچک خودمان"
+    ],
+    answer: 2,
+    explanation: "آفرین! رمز ترکیبی و غیرقابل حدس امنیت بیشتری دارد."
+  },
+  {
+    question: "۲. آیا باید رمز عبور خود را در اختیار دوستانمان قرار دهیم؟",
+    options: [
+      "بله، به همه دوستانمان بگوییم",
+      "خیر، رمز عبور شخصی است",
+      "فقط در گروه‌های مجازی بنویسیم",
+      "آن را در فضای عمومی منتشر کنیم"
+    ],
+    answer: 1,
+    explanation: "درست است! رمز عبور باید محرمانه بماند."
+  },
+  {
+    question: "۳. اگر یک پیامک حاوی کد تأیید برایمان آمد، چه کاری باید انجام دهیم؟",
+    options: [
+      "کد را برای دیگران بفرستیم",
+      "آن را در گروه دوستان بگذاریم",
+      "کد را محرمانه نگه داریم",
+      "آن را برای افراد ناشناس ارسال کنیم"
+    ],
+    answer: 2,
+    explanation: "آفرین! کد تأیید مانند کلید ورود به حساب ماست."
+  },
+  {
+    question: "۴. اگر در اینترنت روی یک پیوند ناشناس و مشکوک کلیک کنیم، چه خطری ممکن است پیش بیاید؟",
+    options: [
+      "ممکن است اطلاعاتمان به سرقت برود",
+      "همیشه جایزه می‌گیریم",
+      "گوشی سریع‌تر می‌شود",
+      "هیچ خطری وجود ندارد"
+    ],
+    answer: 0,
+    explanation: "درست است! پیوندهای مشکوک ممکن است خطرناک باشند."
+  },
+  {
+    question: "۵. اگر دوستی در فضای مجازی از ما درخواست پول کرد، بهترین کار چیست؟",
+    options: [
+      "فوراً پول بفرستیم",
+      "پیام را برای همه منتشر کنیم",
+      "هویت او را از راهی مطمئن بررسی کنیم",
+      "اطلاعات بانکی خود را بفرستیم"
+    ],
+    answer: 2,
+    explanation: "آفرین! ابتدا باید مطمئن شویم واقعاً دوست ما پیام داده است."
+  },
+  {
+    question: "۶. تأیید دو مرحله‌ای چه کمکی به ما می‌کند؟",
+    options: [
+      "حساب ما را امن‌تر می‌کند",
+      "سرعت اینترنت را زیاد می‌کند",
+      "رمز عبور را حذف می‌کند",
+      "گوشی را خاموش می‌کند"
+    ],
+    answer: 0,
+    explanation: "درست است! تأیید دو مرحله‌ای یک لایه امنیتی بیشتر ایجاد می‌کند."
+  },
+  {
+    question: "۷. هنگام استفاده از رایانه عمومی، پس از پایان کار چه باید بکنیم؟",
+    options: [
+      "حساب خود را باز بگذاریم",
+      "از حساب کاربری خارج شویم",
+      "رمز عبور را ذخیره کنیم",
+      "رایانه را برای نفر بعد روشن بگذاریم"
+    ],
+    answer: 1,
+    explanation: "آفرین! همیشه پس از پایان کار از حساب خود خارج شویم."
+  },
+  {
+    question: "۸. اگر متوجه شویم حساب کاربری ما هک شده است، چه کاری بهتر است انجام دهیم؟",
+    options: [
+      "هیچ کاری نکنیم",
+      "موضوع را پنهان کنیم",
+      "از یک بزرگ‌تر کمک بگیریم و رمز را تغییر دهیم",
+      "پیام‌های ناشناس را باز کنیم"
+    ],
+    answer: 2,
+    explanation: "درست است! باید سریع از یک بزرگ‌تر کمک بگیریم و حساب را ایمن کنیم."
+  }
 ];
 
-let current=0;
-let answers=Array(questions.length).fill(null);
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+let studentName = "";
 
-const questionBox=document.getElementById("question");
-const optionsBox=document.getElementById("options");
-const feedback=document.getElementById("feedback");
+function startMission() {
+  const nameInput = document.getElementById("student-name");
+  studentName = nameInput.value.trim();
 
-function render(){
- const item=questions[current];
- document.getElementById("counter").textContent=
- "سؤال "+(current+1)+" از "+questions.length;
-
- document.getElementById("bar").style.width=
- ((current+1)/questions.length*100)+"%";
-
- questionBox.textContent=item.q;
- optionsBox.innerHTML="";
- feedback.textContent="";
-
- item.a.forEach((answer,index)=>{
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=String.fromCharCode(1575+index)+" ) "+answer;
-
-  if(answers[current]===index){
-   btn.classList.add("selected");
-   if(index===item.c) btn.classList.add("correct");
-   else btn.classList.add("wrong");
+  if (!studentName) {
+    alert("لطفاً نام خودت را وارد کن.");
+    nameInput.focus();
+    return;
   }
 
-  btn.onclick=()=>selectAnswer(index);
-  optionsBox.appendChild(btn);
- });
+  document.getElementById("welcome-screen").style.display = "none";
+  document.getElementById("quiz-screen").style.display = "flex";
+  document.getElementById("hello-name").textContent =
+    "موفق باشی " + studentName + " عزیز! 🌟";
 
- if(answers[current]!==null){
-  feedback.textContent=
-   answers[current]===item.c
-   ?"🌟 "+item.explain
-   :"💡 پاسخ درست را پیدا کن و یاد بگیر!";
- }
-
- document.getElementById("prev").disabled=current===0;
- document.getElementById("next").textContent=
- current===questions.length-1?"مشاهده نتیجه 🏆":"سؤال بعدی";
+  showQuestion();
 }
 
-function selectAnswer(index){
- const oldAnswer=answers[current];
- answers[current]=index;
- render();
+function showQuestion() {
+  const q = questions[currentQuestion];
 
- if(index===questions[current].c && oldAnswer!==index){
-  celebrate();
- }
-}
+  document.getElementById("progress").textContent =
+    "سؤال " + (currentQuestion + 1) + " از " + questions.length;
 
-function previousQuestion(){
- if(current>0){
-  current--;
-  render();
- }
-}
+  document.getElementById("question-text").textContent = q.question;
 
-function nextQuestion(){
- if(current<questions.length-1){
-  current++;
-  render();
- }else{
-  showResult();
- }
-}
+  const optionsBox = document.getElementById("options");
+  optionsBox.innerHTML = "";
 
-function showResult(){
- const unanswered=answers.filter(a=>a===null).length;
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = option;
 
- if(unanswered>0){
-  alert("هنوز به "+unanswered+" سؤال پاسخ نداده‌ای! 🌷");
-  current=answers.findIndex(a=>a===null);
-  render();
-  return;
- }
+    if (answers[currentQuestion] === index) {
+      button.classList.add("selected");
 
- const score=answers.reduce((total,answer,index)=>{
-  return total+(answer===questions[index].c?1:0);
- },0);
+      if (index === q.answer) {
+        button.classList.add("correct");
+      } else {
+        button.classList.add("wrong");
+      }
+    }
 
- document.getElementById("game").style.display="none";
- document.getElementById("result").style.display="block";
- document.getElementById("score").textContent=
- "امتیاز شما: "+score+" از ۸";
-
- let message="";
- if(score===8) message="🏆 فوق‌العاده‌ای! تو یک کارآگاه سایبری حرفه‌ای هستی!";
- else if(score>=6) message="🌟 آفرین! اطلاعات بسیار خوبی درباره امنیت سایبری داری.";
- else if(score>=4) message="👏 تلاش خوبی کردی! با کمی تمرین حرفه‌ای‌تر می‌شوی.";
- else message="💜 نگران نباش! با یادگیری نکته‌های امنیتی بهتر می‌شوی.";
-
- document.getElementById("message").textContent=message;
- celebrate();
-}
-
-function restartGame(){
- current=0;
- answers=Array(questions.length).fill(null);
- document.getElementById("result").style.display="none";
- document.getElementById("game").style.display="block";
- render();
-}
-
-function celebrate(){
- const canvas=document.getElementById("confetti");
- const ctx=canvas.getContext("2d");
- canvas.width=window.innerWidth;
- canvas.height=window.innerHeight;
-
- let pieces=Array.from({length:100},()=>({
-  x:Math.random()*canvas.width,
-  y:-Math.random()*canvas.height,
-  size:Math.random()*8+4,
-  speed:Math.random()*4+2,
-  color:["#f5c85c","#f58cba","#65ddbd","#7651bd","#42a5f5"][Math.floor(Math.random()*5)],
-  angle:Math.random()*6
- }));
-
- let frames=0;
- function draw(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  pieces.forEach(p=>{
-   p.y+=p.speed;
-   p.x+=Math.sin(p.angle)*1.5;
-   p.angle+=.04;
-   ctx.fillStyle=p.color;
-   ctx.fillRect(p.x,p.y,p.size,p.size);
+    button.onclick = () => selectAnswer(index);
+    optionsBox.appendChild(button);
   });
-  frames++;
-  if(frames<100) requestAnimationFrame(draw);
-  else ctx.clearRect(0,0,canvas.width,canvas.height);
- }
- draw();
+
+  document.getElementById("feedback").textContent =
+    answers[currentQuestion] === null
+      ? ""
+      : answers[currentQuestion] === q.answer
+        ? q.explanation
+        : "این پاسخ درست نیست. دوباره فکر کن! 🌱";
+
+  document.querySelector(".prev-btn").disabled =
+    currentQuestion === 0;
+
+  document.querySelector(".next-btn").textContent =
+    currentQuestion === questions.length - 1
+      ? "پایان مأموریت 🏁"
+      : "سؤال بعدی";
 }
 
-render();
+function selectAnswer(index) {
+  answers[currentQuestion] = index;
+  showQuestion();
+}
+
+function nextQuestion() {
+  if (answers[currentQuestion] === null) {
+    alert("لطفاً ابتدا به این سؤال پاسخ بده.");
+    return;
+  }
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    showQuestion();
+  }
+}
+
+function showResult() {
+  let score = 0;
+
+  answers.forEach((answer, index) => {
+    if (answer === questions[index].answer) {
+      score++;
+    }
+  });
+
+  document.getElementById("quiz-screen").style.display = "none";
+  document.getElementById("result-screen").style.display = "flex";
+
+  document.getElementById("final-message").textContent =
+    studentName + " عزیز، آفرین که مأموریت را به پایان رساندی!";
+
+  document.getElementById("final-score").textContent =
+    "امتیاز تو: " + score + " از " + questions.length;
+
+  if (score === 8) {
+    document.getElementById("final-message").textContent +=
+      " تو یک کارآگاه سایبری حرفه‌ای هستی! 🏆";
+  } else if (score >= 5) {
+    document.getElementById("final-message").textContent +=
+      " خیلی خوب بود! با کمی تمرین بهتر هم می‌شوی. 🌟";
+  } else {
+    document.getElementById("final-message").textContent +=
+      " تلاش خوبی بود! دوباره تمرین کن و قوی‌تر برگرد. 💪";
+  }
+}
+
+function restartGame() {
+  currentQuestion = 0;
+  answers = new Array(questions.length).fill(null);
+
+  document.getElementById("result-screen").style.display = "none";
+  document.getElementById("welcome-screen").style.display = "flex";
+  document.getElementById("student-name").value = "";
+}
 </script>
+
 </body>
 </html>
