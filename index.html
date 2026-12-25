@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کارآگاه سایبری</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,sans-serif;
+ background:linear-gradient(135deg,#e9e5ff,#e1f7ff,#fff0f6);
+ color:#29324d;
+ padding:18px;
+}
+.container{
+ max-width:720px;
+ margin:auto;
+ background:white;
+ border-radius:25px;
+ padding:22px;
+ box-shadow:0 8px 30px #7773;
+ text-align:center;
+}
+.hero{
+ background:linear-gradient(135deg,#34246f,#6952c9);
+ color:white;
+ border-radius:20px;
+ padding:18px;
+}
+.hero svg{width:150px;height:135px}
+h1{font-size:27px;margin:8px 0}
+.hero p{margin:8px 0}
+.progress{
+ background:#e9e6f5;
+ height:12px;
+ border-radius:20px;
+ margin:20px 0 8px;
+ overflow:hidden;
+}
+#bar{
+ height:100%;
+ width:12.5%;
+ background:#21b88b;
+ transition:.3s;
+}
+.info{color:#777;font-size:14px}
+.question{
+ background:#fff0c9;
+ border:2px solid #ffc95e;
+ border-radius:18px;
+ padding:18px;
+ margin:18px 0;
+ font-size:19px;
+ font-weight:bold;
+ line-height:2;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:right;
+ border:2px solid #dcd7f5;
+ background:#f7f5ff;
+ color:#333;
+ border-radius:14px;
+ padding:14px;
+ margin:10px 0;
+ font-family:inherit;
+ font-size:16px;
+ cursor:pointer;
+ transition:.2s;
+}
+.option:hover{background:#eee9ff}
+.option.selected{
+ background:#e1f8ed;
+ border-color:#27b47e;
+}
+.option.correct{
+ background:#d9f8e6;
+ border-color:#21a66b;
+}
+.option.wrong{
+ background:#ffe2e2;
+ border-color:#e66a6a;
+}
+.buttons{
+ display:flex;
+ gap:12px;
+ margin-top:22px;
+}
+button.nav{
+ flex:1;
+ padding:14px 8px;
+ border:0;
+ border-radius:13px;
+ color:white;
+ font-size:16px;
+ font-family:inherit;
+ cursor:pointer;
+}
+#prev{background:#7651bd}
+#next{background:#19a875}
+button:disabled{opacity:.4;cursor:not-allowed}
+#feedback{
+ min-height:30px;
+ font-weight:bold;
+ margin-top:12px;
+}
+#result{
+ display:none;
+ margin-top:20px;
+ background:#f1edff;
+ border-radius:18px;
+ padding:22px;
+ line-height:2;
+}
+#restart{
+ background:#7051b8;
+ color:white;
+ border:0;
+ padding:13px 25px;
+ border-radius:12px;
+ font-family:inherit;
+ font-size:16px;
+ margin-top:15px;
+ cursor:pointer;
+}
+.footer{font-size:12px;color:#888;margin-top:22px}
+canvas{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:10;
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="container">
+ <div class="hero">
+  <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+   <circle cx="80" cy="65" r="52" fill="#ffffff" opacity=".12"/>
+   <path d="M80 15 L122 31 V67 Q119 103 80 123 Q41 103 38 67 V31Z" fill="#f5c85c" stroke="#fff" stroke-width="4"/>
+   <path d="M80 28 L110 40 V66 Q108 91 80 107 Q52 91 50 66 V40Z" fill="#45358d"/>
+   <circle cx="80" cy="58" r="19" fill="#fff"/>
+   <circle cx="80" cy="58" r="10" fill="#45358d"/>
+   <path d="M94 72 L113 91" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+   <circle cx="31" cy="28" r="6" fill="#ffcf64"/>
+   <circle cx="132" cy="103" r="7" fill="#f58cba"/>
+   <path d="M22 83 L31 74 L40 83 L31 92Z" fill="#65ddbd"/>
+   <path d="M128 25 L136 17 L144 25 L136 33Z" fill="#65ddbd"/>
+  </svg>
+  <h1>🕵️ کارآگاه سایبری</h1>
+  <p>رازهای امنیت در دنیای اینترنت را کشف کن!</p>
+  <p>آماده‌ای یک کارآگاه حرفه‌ای شوی؟</p>
+ </div>
+
+ <div id="game">
+  <div class="progress"><div id="bar"></div></div>
+  <div class="info" id="counter"></div>
+
+  <div class="question" id="question"></div>
+  <div id="options"></div>
+  <div id="feedback"></div>
+
+  <div class="buttons">
+   <button class="nav" id="prev" onclick="previousQuestion()">سؤال قبلی</button>
+   <button class="nav" id="next" onclick="nextQuestion()">سؤال بعدی</button>
+  </div>
+ </div>
+
+ <div id="result">
+  <h2>🎉 مأموریت تمام شد!</h2>
+  <h3 id="score"></h3>
+  <p id="message"></p>
+  <button id="restart" onclick="restartGame()">شروع دوباره 🔄</button>
+ </div>
+
+ <div class="footer">طراحی آموزشی | آموزگار: الهام داخته</div>
+</div>
+
+<script>
+const questions = [
+{
+ q:"۱. کدام گزینه برای ساختن یک رمز عبور قوی مناسب‌تر است؟",
+ a:["۱۲۳۴۵۶","نام و نام خانوادگی خودمان","ترکیبی از حروف، عددها و نشانه‌ها","تاریخ تولد"],
+ c:2,
+ explain:"آفرین! رمز عبور قوی باید ترکیبی و حدس‌زدن آن دشوار باشد."
+},
+{
+ q:"۲. اگر دوستمان رمز عبور حساب خود را از ما بخواهد، چه کار کنیم؟",
+ a:["رمز را برایش بفرستیم","رمز عبورمان را در اختیار هیچ‌کس نگذاریم","آن را در گروه دوستان منتشر کنیم","رمز را روی کاغذ بنویسیم و عکس بگیریم"],
+ c:1,
+ explain:"درست است! رمز عبور اطلاعات خصوصی ماست."
+},
+{
+ q:"۳. اگر یک پیام حاوی کد تأیید برایمان ارسال شود، چه کاری درست است؟",
+ a:["کد را برای همه بفرستیم","آن را در گروه کلاس بنویسیم","کد را برای فرد درخواست‌کننده بفرستیم","کد را در اختیار دیگران قرار ندهیم"],
+ c:3,
+ explain:"آفرین! کد تأیید محرمانه است و نباید آن را به دیگران بدهیم."
+},
+{
+ q:"۴. اگر پیامی با وعده برنده‌شدن جایزه و یک لینک ناشناس دریافت کنیم، چه کنیم؟",
+ a:["فوراً روی لینک بزنیم","اطلاعات شخصی خود را وارد کنیم","بدون بررسی به دیگران ارسال کنیم","روی لینک مشکوک نزنیم و از یک بزرگ‌تر کمک بگیریم"],
+ c:3,
+ explain:"عالی! لینک‌های ناشناس ممکن است برای فریب‌دادن ما باشند."
+},
+{
+ q:"۵. اگر دوستی در فضای مجازی از ما درخواست پول کند، چه کاری بهتر است؟",
+ a:["بدون بررسی پول بفرستیم","هویت او را از راهی مطمئن بررسی کنیم","اطلاعات بانکی خود را بفرستیم","پیام را برای افراد ناشناس ارسال کنیم"],
+ c:1,
+ explain:"درست است! ابتدا باید مطمئن شویم واقعاً خود دوستمان پیام داده است."
+},
+{
+ q:"۶. کدام کار به امنیت بیشتر حساب کاربری کمک می‌کند؟",
+ a:["استفاده از یک رمز ساده","دادن رمز به دوستان","فعال‌کردن تأیید دومرحله‌ای","استفاده از رمز عبور دیگران"],
+ c:2,
+ explain:"آفرین! تأیید دومرحله‌ای یک لایه امنیتی بیشتر ایجاد می‌کند."
+},
+{
+ q:"۷. پس از استفاده از حساب کاربری در یک رایانه عمومی چه کنیم؟",
+ a:["حساب خود را باز بگذاریم","رمز را ذخیره کنیم","رایانه را بدون خروج ترک کنیم","از حساب کاربری خارج شویم"],
+ c:3,
+ explain:"آفرین! همیشه پس از استفاده از رایانه عمومی از حساب خارج شو."
+},
+{
+ q:"۸. اگر متوجه شویم حساب کاربری‌مان هک شده است، چه کاری انجام دهیم؟",
+ a:["موضوع را پنهان کنیم","از یک بزرگ‌تر کمک بگیریم و برای بازیابی حساب اقدام کنیم","به هکر اطلاعات بیشتری بدهیم","همان رمز قبلی را برای همه بفرستیم"],
+ c:1,
+ explain:"درست است! باید سریع از یک بزرگ‌تر کمک بگیریم و حساب را ایمن کنیم."
+}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+
+const questionBox=document.getElementById("question");
+const optionsBox=document.getElementById("options");
+const feedback=document.getElementById("feedback");
+
+function render(){
+ const item=questions[current];
+ document.getElementById("counter").textContent=
+ "سؤال "+(current+1)+" از "+questions.length;
+
+ document.getElementById("bar").style.width=
+ ((current+1)/questions.length*100)+"%";
+
+ questionBox.textContent=item.q;
+ optionsBox.innerHTML="";
+ feedback.textContent="";
+
+ item.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(1575+index)+" ) "+answer;
+
+  if(answers[current]===index){
+   btn.classList.add("selected");
+   if(index===item.c) btn.classList.add("correct");
+   else btn.classList.add("wrong");
+  }
+
+  btn.onclick=()=>selectAnswer(index);
+  optionsBox.appendChild(btn);
+ });
+
+ if(answers[current]!==null){
+  feedback.textContent=
+   answers[current]===item.c
+   ?"🌟 "+item.explain
+   :"💡 پاسخ درست را پیدا کن و یاد بگیر!";
+ }
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").textContent=
+ current===questions.length-1?"مشاهده نتیجه 🏆":"سؤال بعدی";
+}
+
+function selectAnswer(index){
+ const oldAnswer=answers[current];
+ answers[current]=index;
+ render();
+
+ if(index===questions[current].c && oldAnswer!==index){
+  celebrate();
+ }
+}
+
+function previousQuestion(){
+ if(current>0){
+  current--;
+  render();
+ }
+}
+
+function nextQuestion(){
+ if(current<questions.length-1){
+  current++;
+  render();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ const unanswered=answers.filter(a=>a===null).length;
+
+ if(unanswered>0){
+  alert("هنوز به "+unanswered+" سؤال پاسخ نداده‌ای! 🌷");
+  current=answers.findIndex(a=>a===null);
+  render();
+  return;
+ }
+
+ const score=answers.reduce((total,answer,index)=>{
+  return total+(answer===questions[index].c?1:0);
+ },0);
+
+ document.getElementById("game").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").textContent=
+ "امتیاز شما: "+score+" از ۸";
+
+ let message="";
+ if(score===8) message="🏆 فوق‌العاده‌ای! تو یک کارآگاه سایبری حرفه‌ای هستی!";
+ else if(score>=6) message="🌟 آفرین! اطلاعات بسیار خوبی درباره امنیت سایبری داری.";
+ else if(score>=4) message="👏 تلاش خوبی کردی! با کمی تمرین حرفه‌ای‌تر می‌شوی.";
+ else message="💜 نگران نباش! با یادگیری نکته‌های امنیتی بهتر می‌شوی.";
+
+ document.getElementById("message").textContent=message;
+ celebrate();
+}
+
+function restartGame(){
+ current=0;
+ answers=Array(questions.length).fill(null);
+ document.getElementById("result").style.display="none";
+ document.getElementById("game").style.display="block";
+ render();
+}
+
+function celebrate(){
+ const canvas=document.getElementById("confetti");
+ const ctx=canvas.getContext("2d");
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+
+ let pieces=Array.from({length:100},()=>({
+  x:Math.random()*canvas.width,
+  y:-Math.random()*canvas.height,
+  size:Math.random()*8+4,
+  speed:Math.random()*4+2,
+  color:["#f5c85c","#f58cba","#65ddbd","#7651bd","#42a5f5"][Math.floor(Math.random()*5)],
+  angle:Math.random()*6
+ }));
+
+ let frames=0;
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach(p=>{
+   p.y+=p.speed;
+   p.x+=Math.sin(p.angle)*1.5;
+   p.angle+=.04;
+   ctx.fillStyle=p.color;
+   ctx.fillRect(p.x,p.y,p.size,p.size);
+  });
+  frames++;
+  if(frames<100) requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ draw();
+}
+
+render();
+</script>
+</body>
+</html>
