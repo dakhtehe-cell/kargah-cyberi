@@ -8,6 +8,90 @@
 <style>
 *{box-sizing:border-box}
 body{
+ 
+<style>
+#welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: linear-gradient(135deg, #eee8ff, #d9f4ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  direction: rtl;
+  font-family: Tahoma, sans-serif;
+  text-align: center;
+}
+.welcome-card {
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 24px 18px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #7774;
+}
+.welcome-card img {
+  width: 190px;
+  max-width: 80%;
+  height: 170px;
+  object-fit: contain;
+  border-radius: 15px;
+}
+.welcome-card h1 {
+  color: #6336a5;
+  font-size: 27px;
+  margin: 15px 0;
+}
+.welcome-card p {
+  color: #444;
+  line-height: 2;
+}
+.welcome-card input {
+  width: 90%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 2px solid #b9a2e8;
+  border-radius: 12px;
+  font-size: 17px;
+  text-align: center;
+  margin: 12px 0;
+}
+.welcome-card button {
+  background: #6b42bd;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 30px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+</style>
+
+<div id="welcome-screen">
+  <div class="welcome-card">
+    <img src="IMG_20261225_114004_707.jpg" alt="کارآگاه دانش‌آموز">
+    <h1>کارآگاه سایبری</h1>
+    <p>سلام کارآگاه کوچولو! آماده‌ای معماهای دنیای دیجیتال را حل کنی؟</p>
+    <input id="student-name" type="text" placeholder="نام خودت را وارد کن">
+    <br>
+    <button onclick="startMission()">شروع مأموریت 🚀</button>
+  </div>
+</div>
+
+<script>
+function startMission() {
+  const name = document.getElementById("student-name").value.trim();
+  if (!name) {
+    alert("لطفاً اول نام خودت را وارد کن.");
+    return;
+  }
+  document.getElementById("welcome-screen").remove();
+}
+</script>
+
  margin:0;
  font-family:Tahoma,sans-serif;
  background:linear-gradient(135deg,#e9e5ff,#e1f7ff,#fff0f6);
