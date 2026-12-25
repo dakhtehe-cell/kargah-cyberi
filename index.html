@@ -12,7 +12,7 @@
 body {
   margin: 0;
   font-family: Tahoma, sans-serif;
-  background: linear-gradient(135deg,#eee8ff,#dff5ff);
+  background: linear-gradient(135deg,#eee5ff,#dff7ff,#fff0e3);
   color: #333;
   min-height: 100vh;
 }
@@ -28,12 +28,13 @@ body {
 
 .card {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   background: white;
   padding: 25px 20px;
   border-radius: 25px;
   box-shadow: 0 8px 25px #7773;
   text-align: center;
+  border: 3px solid #e5d7ff;
 }
 
 #detective-img {
@@ -46,12 +47,13 @@ body {
 
 h1 {
   color: #6336a5;
-  font-size: 27px;
+  font-size: 30px;
   line-height: 1.7;
 }
 
 p {
   line-height: 2;
+  font-size: 17px;
 }
 
 input {
@@ -59,7 +61,7 @@ input {
   padding: 14px;
   border: 2px solid #b9a2e8;
   border-radius: 12px;
-  font-size: 17px;
+  font-size: 19px;
   text-align: center;
   margin: 12px 0;
   font-family: Tahoma;
@@ -68,8 +70,8 @@ input {
 button {
   border: none;
   border-radius: 13px;
-  padding: 13px 22px;
-  font-size: 16px;
+  padding: 14px 22px;
+  font-size: 18px;
   font-family: Tahoma;
   font-weight: bold;
   cursor: pointer;
@@ -79,52 +81,86 @@ button {
 .start-btn {
   background: #7045c4;
   color: white;
-  font-size: 19px;
-  padding: 15px 32px;
+  font-size: 20px;
+  padding: 16px 32px;
+}
+
+#quiz-screen {
+  display: none;
+  background: linear-gradient(135deg,#e6f4ff,#f7eaff,#fff1dc);
+}
+
+#result-screen {
+  display: none;
+}
+
+#quiz-screen .card {
+  background: linear-gradient(145deg,#fff,#f8f2ff);
+  border: 4px solid #cbb6f4;
+}
+
+.progress {
+  display: inline-block;
+  background: #e9dcff;
+  color: #6336a5;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+#question-text {
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 2;
+  color: #493078;
+  background: #fff4d9;
+  border: 2px solid #f4d28a;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 20px 0;
 }
 
 .option {
   display: block;
   width: 100%;
   text-align: right;
-  background: #f0ebff;
   color: #333;
-  border: 2px solid transparent;
-  margin: 10px 0;
-  line-height: 1.8;
+  border: 3px solid transparent;
+  margin: 12px 0;
+  line-height: 1.9;
+  font-size: 19px;
+  padding: 15px;
+  border-radius: 16px;
+  background: #eee8ff;
 }
+
+.option:nth-child(2) { background: #e1f4ff; }
+.option:nth-child(3) { background: #fff0d9; }
+.option:nth-child(4) { background: #e3f7e8; }
 
 .option.selected {
   border-color: #7045c4;
-  background: #e2d7ff;
 }
 
 .option.correct {
-  background: #d8f6df;
-  border-color: #36a45b;
+  background: #bdf2cc !important;
+  border-color: #239b57;
 }
 
 .option.wrong {
-  background: #ffe0e0;
+  background: #ffdada !important;
   border-color: #df5555;
 }
 
-#question-text {
-  font-size: 20px;
-  line-height: 2;
-  color: #493078;
-  margin: 20px 0;
-}
-
 #feedback {
-  min-height: 35px;
+  min-height: 55px;
+  font-size: 18px;
   font-weight: bold;
-  line-height: 1.8;
-}
-
-.progress {
-  color: #7653a7;
-  font-weight: bold;
+  line-height: 1.9;
+  color: #21834d;
+  margin-top: 12px;
 }
 
 .nav {
@@ -144,31 +180,51 @@ button {
   color: white;
 }
 
-#result-screen {
-  display: none;
-}
-
-#quiz-screen {
-  display: none;
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 #final-message {
-  font-size: 20px;
-  line-height: 2;
+  font-size: 21px;
+  line-height: 2.2;
   color: #6336a5;
 }
 
+#final-score {
+  font-size: 25px;
+  font-weight: bold;
+  color: #239b67;
+}
+
 .small {
-  font-size: 13px;
+  font-size: 14px;
   color: #777;
   margin-top: 22px;
 }
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 11px;
+  height: 17px;
+  z-index: 999999;
+  pointer-events: none;
+  animation: fall 2.8s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- صفحه خوشامدگویی -->
 <section class="screen" id="welcome-screen">
   <div class="card">
     <img id="detective-img"
@@ -199,7 +255,6 @@ button {
   </div>
 </section>
 
-<!-- صفحه سؤال‌ها -->
 <section class="screen" id="quiz-screen">
   <div class="card">
 
@@ -231,10 +286,9 @@ button {
   </div>
 </section>
 
-<!-- صفحه نتیجه -->
 <section class="screen" id="result-screen">
   <div class="card">
-    <h1>🎉 مأموریت به پایان رسید!</h1>
+    <h1 id="result-title">🎉 مأموریت به پایان رسید!</h1>
     <p id="final-message"></p>
     <p id="final-score"></p>
 
@@ -344,6 +398,27 @@ let currentQuestion = 0;
 let answers = new Array(questions.length).fill(null);
 let studentName = "";
 
+function throwConfetti(amount = 45) {
+  const colors = [
+    "#ff4d6d", "#ffd166", "#06d6a0",
+    "#4dabf7", "#9b5de5", "#ff922b",
+    "#f15bb5"
+  ];
+
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.backgroundColor =
+      colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 0.8 + "s";
+    piece.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 4000);
+  }
+}
+
 function startMission() {
   const nameInput = document.getElementById("student-name");
   studentName = nameInput.value.trim();
@@ -409,7 +484,14 @@ function showQuestion() {
 }
 
 function selectAnswer(index) {
+  const oldAnswer = answers[currentQuestion];
   answers[currentQuestion] = index;
+
+  if (index === questions[currentQuestion].answer &&
+      oldAnswer !== index) {
+    throwConfetti(45);
+  }
+
   showQuestion();
 }
 
@@ -446,21 +528,31 @@ function showResult() {
   document.getElementById("quiz-screen").style.display = "none";
   document.getElementById("result-screen").style.display = "flex";
 
-  document.getElementById("final-message").textContent =
-    studentName + " عزیز، آفرین که مأموریت را به پایان رساندی!";
-
   document.getElementById("final-score").textContent =
     "امتیاز تو: " + score + " از " + questions.length;
 
   if (score === 8) {
-    document.getElementById("final-message").textContent +=
-      " تو یک کارآگاه سایبری حرفه‌ای هستی! 🏆";
+    document.getElementById("result-title").textContent =
+      "🏆 تو برنده شدی! 🏆";
+
+    document.getElementById("final-message").textContent =
+      studentName + " عزیز، تو یک کارآگاه سایبری حرفه‌ای هستی!";
+
+    throwConfetti(180);
+
   } else if (score >= 5) {
-    document.getElementById("final-message").textContent +=
-      " خیلی خوب بود! با کمی تمرین بهتر هم می‌شوی. 🌟";
+    document.getElementById("result-title").textContent =
+      "🌟 آفرین کارآگاه!";
+
+    document.getElementById("final-message").textContent =
+      studentName + " عزیز، خیلی خوب بود! با کمی تمرین بهتر هم می‌شوی.";
+
   } else {
-    document.getElementById("final-message").textContent +=
-      " تلاش خوبی بود! دوباره تمرین کن و قوی‌تر برگرد. 💪";
+    document.getElementById("result-title").textContent =
+      "💪 تلاش خوبی بود!";
+
+    document.getElementById("final-message").textContent =
+      studentName + " عزیز، دوباره تمرین کن و قوی‌تر برگرد.";
   }
 }
 
@@ -471,6 +563,8 @@ function restartGame() {
   document.getElementById("result-screen").style.display = "none";
   document.getElementById("welcome-screen").style.display = "flex";
   document.getElementById("student-name").value = "";
+  document.getElementById("result-title").textContent =
+    "🎉 مأموریت به پایان رسید!";
 }
 </script>
 
